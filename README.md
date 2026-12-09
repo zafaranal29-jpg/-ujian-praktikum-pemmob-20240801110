@@ -73,7 +73,7 @@ Map<String, dynamic> toJson();
 
 | Operasi | Endpoint | Keterangan |
 |---|---|---|
-| GET (5 data awal) | `https://jsonplaceholder.typicode.com/posts?_limit=5` | `amount` disimulasikan `id * 10000` (ditandai badge **Data simulasi**), `latitude/longitude` default `0.0` |
+| GET (5 data awal) | `https://jsonplaceholder.typicode.com/posts?_limit=5` | `amount` disimulasikan `id * 10000` (ditandai badge **Data simulasi**), `latitude/longitude` default `0.0`. Karena jsonplaceholder mengembalikan judul artikel Latin (lorem ipsum), item ditampilkan dengan nama pengeluaran simulasi yang mudah dibaca, sedangkan judul asli API disimpan pada `sourceTitle` dan ditampilkan di halaman detail |
 | POST (tambah) | `https://jsonplaceholder.typicode.com/posts` | Payload: `title` (sudah memuat NIM), `amount`, `latitude`, `longitude`, `userId` |
 | DELETE (hapus) | `https://jsonplaceholder.typicode.com/posts/{id}` | Dipanggil dari tombol hapus pada kartu/detail |
 
@@ -195,10 +195,11 @@ flutter build apk --release # build APK rilis
 00:00 +8: test/models/expense_test.dart: format judul AppBar mengikuti kategori NIM
 00:00 +9: test/logic/expense_calculation_test.dart: total bertambah saat item ditambah dan berkurang saat dihapus
 00:00 +10: test/logic/expense_calculation_test.dart: data tersimpan dibaca ulang dari store lokal
-00:03 +11: test/widget/home_widget_test.dart: Splash menampilkan identitas NIM mahasiswa
-00:05 +12: test/widget/home_widget_test.dart: Halaman utama menampilkan AppBar berisi NIM & Total Pengeluaran
-00:06 +13: test/widget/home_widget_test.dart: Tombol tambah membuka form dengan validasi kosong
-00:08 +13: All tests passed!
+00:01 +11: test/models/expense_test.dart: ApiService.fetchExpenses (GET) memakai nama simulasi yang ramah dan menyimpan judul asli API
+00:03 +12: test/widget/home_widget_test.dart: Splash menampilkan identitas NIM mahasiswa
+00:05 +13: test/widget/home_widget_test.dart: Halaman utama menampilkan AppBar berisi NIM & Total Pengeluaran
+00:06 +14: test/widget/home_widget_test.dart: Tombol tambah membuka form dengan validasi kosong
+00:06 +14: All tests passed!
 ```
 
 5 tahapan pengujian yang diminta soal:
@@ -206,7 +207,7 @@ flutter build apk --release # build APK rilis
 1. **Unit test model** — `Expense.fromJson` (termasuk penerapan `amount = id * 10000`).
 2. **Unit test perhitungan total** — penjumlahan, rata-rata, berkurang setelah item dihapus.
 3. **Widget test antarmuka** — AppBar memuat NIM + label **Total Pengeluaran** + tombol tambah.
-4. **Eksekusi bukti** — perintah `flutter test` → **All tests passed!** (13 test).
+4. **Eksekusi bukti** — perintah `flutter test` → **All tests passed!** (14 test).
 5. **Build & rilis APK** — lihat bagian 12.
 
 ---

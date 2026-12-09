@@ -73,6 +73,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get simulationData => 'Simulated data';
 
   @override
+  String get apiTitle => 'Original title from API';
+
+  @override
   String get noData => 'No expenses yet. Tap the add button to record one.';
 
   @override

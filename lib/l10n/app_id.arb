@@ -48,6 +48,7 @@
   "coordinates": "Koordinat",
   "noLocation": "Belum ada titik lokasi",
   "simulationData": "Data simulasi",
+  "apiTitle": "Judul asli dari API",
   "noData": "Belum ada pengeluaran. Tekan tombol tambah untuk mencatat.",
   "retry": "Coba Lagi",
   "refresh": "Muat Ulang",

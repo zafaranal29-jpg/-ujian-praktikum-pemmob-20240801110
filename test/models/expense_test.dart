@@ -1,4 +1,8 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:ujian_praktikum/config/app_config.dart';
 import 'package:ujian_praktikum/models/expense.dart';
 import 'package:ujian_praktikum/services/api_service.dart';
@@ -72,6 +76,45 @@ void main() {
       expect(restored.latitude, original.latitude);
       expect(restored.longitude, original.longitude);
       expect(restored.isSample, isTrue);
+    });
+  });
+
+  group('ApiService.fetchExpenses (GET)', () {
+    test('memakai nama simulasi yang ramah dan menyimpan judul asli API',
+        () async {
+      final api = ApiService(
+        client: MockClient((http.Request request) async {
+          expect(request.url.path, '/posts');
+          expect(request.url.queryParameters['_limit'], '5');
+          return http.Response(
+            jsonEncode(<Map<String, dynamic>>[
+              <String, dynamic>{
+                'userId': 1,
+                'id': 1,
+                'title': 'sunt aut facere repellat provident',
+                'body': 'quia et suscipit',
+              },
+              <String, dynamic>{
+                'userId': 1,
+                'id': 2,
+                'title': 'qui est esse',
+                'body': 'est rerum tempore vitae',
+              },
+            ]),
+            200,
+            headers: <String, String>{'content-type': 'application/json'},
+          );
+        }),
+      );
+
+      final items = await api.fetchExpenses();
+
+      expect(items, hasLength(2));
+      expect(items.first.title, ApiService.sampleExpenseTitles.first);
+      expect(items.first.sourceTitle, 'sunt aut facere repellat provident');
+      expect(items.first.amount, 10000); // simulasi id * 10000
+      expect(items.first.isSample, isTrue);
+      expect(items[1].title, ApiService.sampleExpenseTitles[1]);
     });
   });
 

@@ -94,6 +94,18 @@ class DetailScreen extends StatelessWidget {
                       color: scheme.primary,
                     ),
                   ),
+                  if (expense.sourceTitle != null &&
+                      expense.sourceTitle!.isNotEmpty) ...<Widget>[
+                    const SizedBox(height: 10),
+                    Text(
+                      '${l10n.apiTitle}: ${expense.sourceTitle}',
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
                 ],
               ),
             ),

@@ -7,6 +7,7 @@ class Expense {
     this.latitude = 0.0,
     this.longitude = 0.0,
     this.isSample = false,
+    this.sourceTitle,
   });
 
   final int id;
@@ -17,6 +18,10 @@ class Expense {
 
   /// Penanda bahwa data berasal dari API contoh (nominal disimulasikan).
   final bool isSample;
+
+  /// Judul asli dari REST API (jsonplaceholder mengembalikan teks Latin),
+  /// disimpan agar bukti data API tetap terlihat di halaman detail.
+  final String? sourceTitle;
 
   /// Konversi JSON -> Expense.
   ///
@@ -31,6 +36,7 @@ class Expense {
       latitude: _toDouble(json['latitude']),
       longitude: _toDouble(json['longitude']),
       isSample: json['isSample'] == true,
+      sourceTitle: (json['sourceTitle'] as String?)?.trim(),
     );
   }
 
@@ -41,6 +47,7 @@ class Expense {
         'latitude': latitude,
         'longitude': longitude,
         'isSample': isSample,
+        if (sourceTitle != null) 'sourceTitle': sourceTitle,
       };
 
   Expense copyWith({
@@ -50,6 +57,7 @@ class Expense {
     double? latitude,
     double? longitude,
     bool? isSample,
+    String? sourceTitle,
   }) {
     return Expense(
       id: id ?? this.id,
@@ -58,6 +66,7 @@ class Expense {
       latitude: latitude ?? this.latitude,
       longitude: longitude ?? this.longitude,
       isSample: isSample ?? this.isSample,
+      sourceTitle: sourceTitle ?? this.sourceTitle,
     );
   }
 

@@ -21,6 +21,7 @@
   "coordinates": "Coordinates",
   "noLocation": "No location point yet",
   "simulationData": "Simulated data",
+  "apiTitle": "Original title from API",
   "noData": "No expenses yet. Tap the add button to record one.",
   "retry": "Retry",
   "refresh": "Refresh",

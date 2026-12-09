@@ -224,6 +224,12 @@ abstract class AppLocalizations {
   /// **'Data simulasi'**
   String get simulationData;
 
+  /// No description provided for @apiTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Judul asli dari API'**
+  String get apiTitle;
+
   /// No description provided for @noData.
   ///
   /// In id, this message translates to:

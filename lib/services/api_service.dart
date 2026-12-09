@@ -28,6 +28,22 @@ class ApiService {
   final http.Client _client;
   final Duration timeout;
 
+  /// Nama pengeluaran simulasi yang ramah dibaca. Endpoint jsonplaceholder
+  /// mengembalikan judul artikel berbahasa Latin (lorem ipsum), sehingga judul
+  /// tersebut disimpan sebagai [Expense.sourceTitle] dan ditampilkan di detail.
+  static const List<String> sampleExpenseTitles = <String>[
+    'Makan siang di kantin',
+    'Transport ke kampus',
+    'Kopi & camilan',
+    'Alat tulis praktikum',
+    'Parkir motor',
+  ];
+
+  static String sampleExpenseTitle(int id) {
+    final index = (id <= 0 ? 0 : id - 1) % sampleExpenseTitles.length;
+    return sampleExpenseTitles[index];
+  }
+
   /// GET 5 pengeluaran awal.
   Future<List<Expense>> fetchExpenses({int limit = 5}) async {
     final uri = Uri.parse('$postsEndpoint?_limit=$limit');
@@ -46,14 +62,19 @@ class ApiService {
       throw ApiException('Format respons API tidak valid');
     }
 
-    return decoded
-        .whereType<Map<dynamic, dynamic>>()
-        .map((item) => Expense.fromJson(<String, dynamic>{
-              ...Map<String, dynamic>.from(item),
-              // Penanda data simulasi (nominal dari API tidak tersedia).
-              'isSample': true,
-            }))
-        .toList(growable: false);
+    return decoded.whereType<Map<dynamic, dynamic>>().map((item) {
+      final json = Map<String, dynamic>.from(item);
+      final id = int.tryParse('${json['id']}') ?? 0;
+      final rawTitle = (json['title'] as String?)?.trim() ?? '';
+      return Expense.fromJson(<String, dynamic>{
+        ...json,
+        // Nama ramah untuk ditampilkan, judul asli API tetap disimpan.
+        'title': sampleExpenseTitle(id),
+        'sourceTitle': rawTitle,
+        // Penanda data simulasi (nominal dari API tidak tersedia).
+        'isSample': true,
+      });
+    }).toList(growable: false);
   }
 
   /// Payload POST: NIM Genap -> NIM disisipkan pada judul,

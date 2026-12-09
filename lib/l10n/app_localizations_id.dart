@@ -73,6 +73,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get simulationData => 'Data simulasi';
 
   @override
+  String get apiTitle => 'Judul asli dari API';
+
+  @override
   String get noData =>
       'Belum ada pengeluaran. Tekan tombol tambah untuk mencatat.';
 

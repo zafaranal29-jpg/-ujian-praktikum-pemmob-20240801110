@@ -31,6 +31,9 @@ migrate_working_dir/
 .pub-cache/
 .pub/
 /build/
+# Folder build milik modul Android juga hasil generate, jangan di-commit
+android/build/
+android/app/build/
 /coverage/
 
 # Symbolication related

@@ -1,0 +1,93 @@
+{
+  "@@locale": "id",
+  "appTitle": "Pelacak Pengeluaran Pribadi",
+  "@appTitle": {
+    "description": "Judul aplikasi (Personal Expense Tracker)"
+  },
+  "appSubtitle": "Ujian Praktikum Pemrograman Mobile",
+  "startTracking": "Mulai Mencatat",
+  "totalExpense": "Total Pengeluaran",
+  "@totalExpense": {
+    "description": "Judul kartu ringkasan total"
+  },
+  "addExpense": "Tambah Pengeluaran",
+  "@addExpense": {
+    "description": "Judul halaman form tambah data"
+  },
+  "expenseName": "Nama Pengeluaran",
+  "@expenseName": {
+    "description": "Label input nama pengeluaran"
+  },
+  "amount": "Nominal",
+  "@amount": {
+    "description": "Label input nominal"
+  },
+  "location": "Lokasi",
+  "@location": {
+    "description": "Label lokasi / koordinat"
+  },
+  "darkMode": "Mode Gelap",
+  "@darkMode": {
+    "description": "Label switch tema gelap"
+  },
+  "enterExpenseName": "Masukkan nama pengeluaran",
+  "@enterExpenseName": {
+    "description": "Hint input nama pengeluaran"
+  },
+  "enterAmount": "Masukkan nominal",
+  "delete": "Hapus",
+  "@delete": {
+    "description": "Aksi hapus data"
+  },
+  "save": "Simpan",
+  "cancel": "Batal",
+  "yes": "Ya",
+  "no": "Tidak",
+  "expenseList": "Daftar Pengeluaran",
+  "detailTitle": "Detail Pengeluaran",
+  "coordinates": "Koordinat",
+  "noLocation": "Belum ada titik lokasi",
+  "simulationData": "Data simulasi",
+  "noData": "Belum ada pengeluaran. Tekan tombol tambah untuk mencatat.",
+  "retry": "Coba Lagi",
+  "refresh": "Muat Ulang",
+  "loading": "Memuat data...",
+  "errorLoading": "Gagal memuat data",
+  "getLocation": "Ambil Titik Lokasi",
+  "locating": "Mengambil lokasi...",
+  "locationFallback": "Izin lokasi ditolak — memakai koordinat kampus.",
+  "locationReady": "Titik lokasi berhasil diambil",
+  "requiredField": "Wajib diisi",
+  "invalidAmount": "Nominal harus berupa angka lebih dari 0",
+  "expenseAdded": "Pengeluaran berhasil ditambahkan",
+  "expenseDeleted": "Pengeluaran berhasil dihapus",
+  "confirmDelete": "Hapus pengeluaran ini?",
+  "reportTitle": "Laporan & Pengaturan",
+  "statistics": "Rekapitulasi",
+  "totalTransactions": "Jumlah Transaksi",
+  "averageExpense": "Rata-rata Pengeluaran",
+  "highestExpense": "Pengeluaran Terbesar",
+  "language": "Bahasa",
+  "indonesian": "Indonesia",
+  "english": "Inggris",
+  "theme": "Tema",
+  "lightMode": "Mode Terang",
+  "studentProfile": "Profil Mahasiswa",
+  "studentName": "Nama",
+  "nim": "NIM",
+  "kelas": "Kelas",
+  "paketSoal": "Paket Soal",
+  "categoryNim": "Kategori NIM",
+  "genap": "Genap",
+  "ganjil": "Ganjil",
+  "storageLocal": "Data tersimpan lokal (expenses.json)",
+  "storageApi": "Data awal dari REST API",
+  "nimNote": "Sesuai aturan NIM Genap, NIM {nim} otomatis disertakan pada judul data POST.",
+  "@nimNote": {
+    "placeholders": {
+      "nim": {
+        "type": "String"
+      }
+    }
+  }
+}

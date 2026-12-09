@@ -78,9 +78,6 @@ Base URL: `https://jsonplaceholder.typicode.com/posts`
 |---|---|
 | ![Laporan](docs/screenshots/05-report.png) | ![Laporan EN](docs/screenshots/06-report-en.png) |
 
-**Mode Gelap:**
-
-![Home Dark](docs/screenshots/07-home-dark.png)
 
 ## 6. Cara menjalankan & pengujian
 

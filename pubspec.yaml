@@ -38,6 +38,10 @@ dependencies:
   cupertino_icons: ^1.0.8
   http: ^1.6.0
   path_provider: ^2.1.6
+  # path_provider_android 2.3.x memakai package `jni` yang meng-compile kode
+  # native lewat CMake (wajib NDK penuh). Versi 2.2.x masih platform channel,
+  # cukup untuk menyimpan expenses.json.
+  path_provider_android: 2.2.18
   geolocator: ^14.2.0
   intl: ^0.20.3
 
